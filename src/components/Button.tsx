@@ -1,25 +1,12 @@
-import React from "react";
-
-type ButtonProps = {
+interface ButtonProps {
   label: string;
-  color?: React.CSSProperties["backgroundColor"];
-  onClick?: () => void;
-};
+  color?: string;
+  onClick: () => void;
+}
 
-const Button: React.FC<ButtonProps> = ({ label, color = "blue", onClick }) => {
+const Button = ({ label, onClick, color = "white" }: ButtonProps) => {
   return (
-    <button
-      style={{
-        backgroundColor: color,
-        padding: "8px 16px",
-        borderRadius: "6px",
-        color: "white",
-        border: "none",
-        cursor: "pointer",
-        margin: "4px",
-      }}
-      onClick={onClick}
-    >
+    <button style={{ backgroundColor: "red", color }} onClick={onClick}>
       {label}
     </button>
   );

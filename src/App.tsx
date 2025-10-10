@@ -1,23 +1,33 @@
 import { Toaster } from "react-hot-toast";
-import { Routes, Route } from "react-router-dom";
-import Layout from "./pages/Layout";
+import { Route, Routes } from "react-router-dom";
+import Home from "./pages/Home";
+import Users from "./components/User";
 import List from "./pages/List";
-import ProductDetail from "./pages/ProductDetail";
-import "./App.css";
+import Add from "./pages/Add";
+import Edit from "./pages/Edit";
+import ClientLayout from "./layouts/ClientLayout";
+import AdminLayout from "./layouts/AdminLayout";
 
 function App() {
   return (
-    <div className="App">
+    <>
       <Routes>
-        <Route path="/" element={<Layout />}>
-          <Route index element={<List />} />
-          <Route path="product/:id" element={<ProductDetail />} />
+        {/* Client Layout */}
+        <Route path="/" element={<ClientLayout />}>
+          <Route index element={<Home />} />
+          <Route path="users" element={<Users />}></Route>
+        </Route>
+
+        {/* Admin Layout */}
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route path="list" element={<List />}></Route>
+          <Route path="add" element={<Add />}></Route>
+          <Route path="edit" element={<Edit />}></Route>
         </Route>
       </Routes>
       <Toaster />
-    </div>
+    </>
   );
 }
 
 export default App;
-
